@@ -364,3 +364,47 @@ window.QUESTIONS = [
     note: "Tờ giấy chỉ ghi số tham chiếu. Giáo lý Hội Thánh Công giáo số 1603: chính Thiên Chúa là tác giả của hôn nhân.",
   },
 ];
+
+// Ý chính để đối chiếu ở chế độ Tự luận.
+// Mỗi phần tử là một ý; các cách viết tương đương ngăn cách bằng "|".
+// Tiền tố "^" = câu trả lời phải MỞ ĐẦU bằng từ đó (dùng cho câu có/không, để "không có tội" không bị tính là "có").
+// So khớp không phân biệt dấu/hoa thường; app tự hiểu viết tắt ko, đc, vc, gd, hn, ht…
+window.KEYPOINTS = {
+  1: ["một vợ một chồng|1 vợ 1 chồng|1v1c|đơn hôn", "bất khả phân ly|không ly dị|không được ly dị|không thể ly dị|không bao giờ ly dị|vĩnh viễn"],
+  2: ["yêu thương|thương yêu|lợi ích của đôi bạn", "sinh sản|sinh con", "giáo dục con"],
+  3: ["Thiên Chúa|Chúa"],
+  4: ["12|mười hai"],
+  5: ["4|bốn"],
+  6: ["5|năm"],
+  7: ["vợ chồng|đôi bạn|đôi tân hôn|cô dâu chú rể"],
+  8: ["giám mục", "linh mục", "phó tế"],
+  9: ["đời sống hôn nhân|sống đẹp|sống tốt|sống tốt đẹp", "giáo dục con"],
+  10: ["làm chủ giới tính|làm chủ bản thân|tự chủ", "khiết tịnh"],
+  11: ["tà dâm", "tội trọng", "bí tích|rước lễ|hiệp thông"],
+  12: ["phá thai"],
+  13: ["^có", "tội trọng", "giết người|đồng lõa"],
+  14: ["^có", "tội|đồng lõa"],
+  15: ["^không"],
+  16: ["hiếu thảo|thảo kính|kính trọng|hiếu kính", "cha mẹ"],
+  17: ["đức tin", "nhân bản"],
+  18: ["^không", "hàng dọc|trực hệ", "mọi cấp|các cấp|vô hiệu"],
+  19: ["^được", "cấp 5|cấp năm"],
+  20: ["tham dự|tham gia", "sự sống", "sứ mạng|sứ vụ"],
+  21: ["lương tâm", "trách nhiệm", "giáo huấn|Hội Thánh|Giáo hội"],
+  22: ["cộng tác", "tạo dựng|sáng tạo", "hoa quả|kết quả|hoa trái", "nhân loại"],
+  23: ["yêu thương", "gương sáng|làm gương", "đồng lòng|đồng thuận|hiệp nhất", "lắng nghe|đồng hành|gần gũi", "đức tin", "nhân bản"],
+  24: ["nhân linh|nhân bản|thể xác", "toàn diện|trọn vẹn", "trung thành|chung thủy|độc hữu", "phong phú|hoa trái|truyền sinh"],
+  25: ["kết hợp", "truyền sinh|sinh sản", "không tách rời|không được tách rời|gắn liền", "trao hiến|yêu thương|chung thủy"],
+  26: ["quyền", "bổn phận|trách nhiệm|nghĩa vụ"],
+  27: ["đối thoại|trò chuyện|nói chuyện", "cảm thông|thông cảm|hiểu nhau", "tôn trọng", "tha thứ", "cầu nguyện", "bí tích"],
+  28: ["ơn sủng|ân sủng|ơn Chúa|ban ơn", "chu toàn|trách nhiệm|bổn phận"],
+  29: ["nhận chiếc nhẫn|nhận nhẫn|chiếc nhẫn", "dấu chỉ", "tình yêu", "chung thủy", "nhân danh Cha"],
+  30: ["ngoại tình", "ly dị|ly hôn", "đa thê|nhiều vợ", "loạn luân", "sống chung|sống thử|kết hợp tự do"],
+  31: ["chung thủy", "thịnh vượng|gian nan", "mạnh khỏe|đau yếu", "yêu thương", "tôn trọng", "suốt đời|trọn đời|mọi ngày"],
+  32: ["giao ước", "người nam|người nữ|một nam một nữ", "trọn đời|suốt đời", "lợi ích|yêu thương", "sinh sản|sinh con", "giáo dục con"],
+  33: ["Đức Kitô|Chúa Kitô|Chúa Giêsu|Đức Giêsu", "Hội Thánh|Giáo hội"],
+  34: ["suy nghĩ", "cư xử|hành xử", "giáo dục con"],
+  35: ["nắm tay|trao tay", "cam kết|ưng thuận|lời hứa", "Hội Thánh|Giáo hội"],
+  36: ["Thiên Chúa|Chúa"],
+};
+window.QUESTIONS.forEach(function (q) { q.k = window.KEYPOINTS[q.n] || [q.a]; });
